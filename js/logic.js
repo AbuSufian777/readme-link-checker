@@ -174,23 +174,23 @@ function githubApiUrlFor(value) {
   return null;
 }
 
-function classifyStatus(status) {
-  if (!status || typeof status !== 'number') return 'unverifiable';
-  if (status >= 200 && status < 300) return 'ok';
-  if (status >= 300 && status < 400) return 'redirect';
+function classifyStatus(status, redirected, ms) { var group;
+  if (!status || typeof status !== 'number') group = 'unverifiable';
+  if (status >= 200 && status < 300) group = redirected ? 'redirect' : 'ok';
+  if (status >= 300 && status < 400) group = 'redirect';
   if ([401, 403, 405, 408, 425, 429, 451].indexOf(status) !== -1) {
-    return 'unverifiable';
+    group = 'unverifiable';
   }
-  return 'broken';
+  if (!group) group = 'broken'; return { group: group, slow: ms > 3000 };
 }
 
 function summarize(results) {
   var s = { total: results.length, ok: 0, redirect: 0, broken: 0,
-            unverifiable: 0, pass: false, verdict: 'NO LINKS' };
-  results.forEach(function (r) {
-    if (r.category === 'ok') s.ok++;
-    else if (r.category === 'redirect') s.redirect++;
-    else if (r.category === 'unverifiable') s.unverifiable++;
+            unverifiable: 0, slow: 0, pass: false, verdict: 'NO LINKS' };
+  results.forEach(function (r) { if (r.slow) s.slow++;
+    if ((r.group || r.category) === 'ok') s.ok++;
+    else if ((r.group || r.category) === 'redirect') s.redirect++;
+    else if ((r.group || r.category) === 'unverifiable') s.unverifiable++;
     else s.broken++;
   });
   s.pass = s.total > 0 && s.broken === 0;

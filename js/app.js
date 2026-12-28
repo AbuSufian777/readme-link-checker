@@ -90,8 +90,8 @@
     var apiUrl = L.githubApiUrlFor(url);
     var options = apiUrl ? { headers: { Accept: 'application/vnd.github+json' } } : {};
     return fetchWithTimeout(apiUrl || url, options).then(function (r) {
-      var category = L.classifyStatus(r.status);
-      if (category === 'ok' && r.redirected && !apiUrl) category = 'redirect';
+      var category = L.classifyStatus(r.status, r.redirected && !apiUrl, r.ms).group;
+      
       var note = '';
       if (r.status === 0) {
         note = 'CORS, a network error or a timeout prevented verification from the browser. This does not prove the link is broken.';

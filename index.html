@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>README Link Checker — Royal Web Service</title>
+<meta name="description" content="Paste a GitHub repository URL and check every link in its README: OK, redirected, broken or slow.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">README <span>Link Checker</span></div>
+    <div class="tag">Royal Web Service · Gorakhpur</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h1>Check every link in a GitHub README</h1>
+    <p class="sub">Paste a repository URL. We fetch its README, pull out every link,
+      and show which ones work, redirect, are broken, or are slow.</p>
+    <div class="row">
+      <input id="repoInput" type="text" inputmode="url" autocomplete="off"
+             placeholder="https://github.com/owner/repository" aria-label="GitHub repository URL">
+      <button id="checkBtn" type="button">Check Links</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div id="progress" class="progress" hidden><div id="progressBar"></div></div>
+  </section>
+
+  <section id="summary" class="summary" hidden></section>
+  <section id="results" class="results"></section>
+
+  <section class="card notes">
+    <h2>How it works</h2>
+    <ul>
+      <li>Reads the README from GitHub (main branch first, then master).</li>
+      <li>Checks links gently — a few at a time, with a timeout, so servers are not hammered.</li>
+      <li>Relative links like <code>docs/guide.md</code> are resolved against the repository.</li>
+      <li>Some sites block browser checks; those may show as broken even if they open normally.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap foot">Built by Raj Giri · Royal Web Service · Free &amp; open source (MIT)</footer>
+
+<script src="js/logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

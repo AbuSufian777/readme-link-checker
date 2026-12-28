@@ -28,7 +28,7 @@ function parseRepoUrl(input) {
   if (!input || typeof input !== 'string') return null;
   var s = input.trim();
   if (!s) return null;
-  var ssh = s.match(/^git@github\.com:([^/]+)\/([^/]+?)\/?$/i);
+  var ssh = s.match(/^(?:git@github\.com:|ssh:\/\/git@github\.com\/)([^/]+)\/([^/]+?)\/?$/i);
   if (ssh) return repoResult(ssh[1], ssh[2]);
   var short = s.match(/^([A-Za-z0-9-]+)\/([A-Za-z0-9._-]+?)\/?$/);
   if (short) return repoResult(short[1], short[2]);
@@ -181,7 +181,7 @@ function classifyStatus(status, redirected, ms) { var group;
   if ([401, 403, 405, 408, 425, 429, 451].indexOf(status) !== -1) {
     group = 'unverifiable';
   }
-  if (!group) group = 'broken'; return { group: group, slow: ms > 3000 };
+  if (!group) group = 'broken'; var labels = { ok: 'Working', redirect: 'Redirected', broken: 'Broken', unverifiable: 'Could not verify' }; return { group: group, label: labels[group], slow: ms > 3000 };
 }
 
 function summarize(results) {

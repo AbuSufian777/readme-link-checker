@@ -208,3 +208,4 @@ var Logic = { parseRepoUrl: parseRepoUrl, rawReadmeUrls: rawReadmeUrls,
 if (typeof module !== 'undefined' && module.exports) module.exports = Logic;
 if (typeof window !== 'undefined') window.Logic = Logic;
 if (typeof window !== 'undefined') window.LinkCheckerLogic = Logic;
+Logic.classify = classifyStatus;
